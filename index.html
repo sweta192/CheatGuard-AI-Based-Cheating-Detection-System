@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Cheating Detection System</title>
+    <link rel="stylesheet" href="style1.css">
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div id="loginPage" class="page center">
+    <div class="card">
+        <h2>Login</h2>
+        <input type="text" id="username" placeholder="Enter Student Name">
+        <input type="password" placeholder="Password">
+        <button onclick="login()">Start Exam</button>
+    </div>
+</div>
+
+
+<div id="cameraPermission" class="popup">
+    <div class="popup-box">
+        <h2>📷 Camera Required</h2>
+        <p>AI Monitoring Enabled</p>
+        <button onclick="allowCamera()">Allow</button>
+        <button onclick="denyCamera()">Deny</button>
+    </div>
+</div>
+
+<!-- EXAM -->
+<div id="examPage" class="page">
+
+    <div class="topbar">
+        <h2>Online Exam System</h2>
+        <div id="timer">03:00</div>
+    </div>
+
+    <div class="exam-container">
+
+
+        <div class="camera-box">
+            <video id="camera" autoplay muted></video>
+            <div class="camera-status">● LIVE AI MONITOR</div>
+        </div>
+
+        <!-- QUESTIONS -->
+        <form>
+
+            <div class="question-card">
+                <p>1. Java is:</p>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="1"> Programming Language</label>
+                    <label><input type="radio" name="q1" value="0"> OS</label>
+                    <label><input type="radio" name="q1" value="0"> Database</label>
+                    <label><input type="radio" name="q1" value="0"> Browser</label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p>2. JVM stands for:</p>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="1"> Java Virtual Machine</label>
+                    <label><input type="radio" name="q2" value="0"> Variable Machine</label>
+                    <label><input type="radio" name="q2" value="0"> Java Model</label>
+                    <label><input type="radio" name="q2" value="0"> Joint VM</label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p>3. HTML stands for:</p>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="1"> Hyper Text Markup Language</label>
+                    <label><input type="radio" name="q3" value="0"> High Tool ML</label>
+                    <label><input type="radio" name="q3" value="0"> Home Text Language</label>
+                    <label><input type="radio" name="q3" value="0"> Hyper Transfer ML</label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p>4. Tag for image:</p>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="1"> img</label>
+                    <label><input type="radio" name="q4" value="0"> image</label>
+                    <label><input type="radio" name="q4" value="0"> pic</label>
+                    <label><input type="radio" name="q4" value="0"> src</label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p>5. IP stands for:</p>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="1"> Internet Protocol</label>
+                    <label><input type="radio" name="q5" value="0"> Internal Process</label>
+                    <label><input type="radio" name="q5" value="0"> Internet Process</label>
+                    <label><input type="radio" name="q5" value="0"> Internal Protocol</label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p>6. OSI layers:</p>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="1"> 7</label>
+                    <label><input type="radio" name="q6" value="0"> 5</label>
+                    <label><input type="radio" name="q6" value="0"> 6</label>
+                    <label><input type="radio" name="q6" value="0"> 8</label>
+                </div>
+            </div>
+
+            <button type="button" onclick="submitExam()">Submit Exam</button>
+
+        </form>
+
+    </div>
+</div>
+
+
+<div id="resultPage" class="page center">
+
+    <div class="result-card">
+
+        <h2>🧠 AI Proctoring Report</h2>
+
+        <div class="score-grid">
+            <div class="box">
+                <h3>Risk Score</h3>
+                <p id="score"></p>
+            </div>
+
+            <div class="box">
+                <h3>Status</h3>
+                <p id="risk"></p>
+            </div>
+        </div>
+
+        <h3>📊 Detected Cheating Events</h3>
+        <ul id="eventList"></ul>
+
+        <div id="analysis"></div>
+
+        <!-- DASHBOARD -->
+        <h3>📈 Risk Visualization</h3>
+        <div class="progress-bar">
+            <div id="progressFill"></div>
+        </div>
+
+        <canvas id="riskChart" width="300" height="200"></canvas>
+
+        <h3>📊 All Students Cheating Comparison</h3>
+        <canvas id="allStudentsChart" width="350" height="200"></canvas>
+
+        <h3>📊 Activity Stats</h3>
+        <div class="score-grid">
+            <div class="box">
+                <h3>Tab Switch</h3>
+                <p id="tabCount">0</p>
+            </div>
+
+            <div class="box">
+                <h3>Copy/Paste</h3>
+                <p id="copyCount">0</p>
+            </div>
+        </div>
+
+        <button onclick="goBack()">Restart Exam</button>
+    </div>
+
+</div>
+
+<script src="script1.js"></script>
+</body>
+</html>
